@@ -1,0 +1,1602 @@
+{
+  "schemaVersion": 1,
+  "id": "kawa-default",
+  "name": "Kawa Standardquellen",
+  "version": "1.0.0",
+  "updatedAt": "2026-12-18",
+  "sources": [
+    {
+      "id": "aniworld",
+      "name": "AniWorld",
+      "version": "1.0.0",
+      "kind": "anime",
+      "baseUrl": "https://aniworld.to/",
+      "language": "de",
+      "color": "#66C2FF",
+      "icon": "assets/aniworld.webp",
+      "darkText": true,
+      "capabilities": {
+        "episodeArt": true,
+        "shikimoriFallback": true,
+        "animeSkip": true
+      },
+      "idRules": {
+        "media": {
+          "type": "pathSegment",
+          "marker": "anime/"
+        },
+        "genre": {
+          "type": "lastSegment",
+          "prefix": "genre/"
+        }
+      },
+      "hiddenTextSelectors": [
+        ".visually-hidden",
+        ".sr-only",
+        ".visually-hidden-focusable"
+      ],
+      "imagePolicy": {
+        "widthHintsContains": {
+          "/media/images/channel/thumb/": 72,
+          "/media/images/channel/2x-thumb/": 144,
+          "/media/images/channel/mobile/": 375,
+          "/media/images/channel/tablet/": 768,
+          "/media/images/channel/desktop/": 1024,
+          "/media/images/channel/2x-desktop/": 2048,
+          "/media/images/backdrop/mobile/": 375,
+          "/media/images/backdrop/tablet/": 768,
+          "/media/images/backdrop/desktop/": 1024,
+          "/media/images/backdrop/2x-desktop/": 2048,
+          "/media/images/backdrop/hero-2x-desktop/": 2880,
+          "/media/images/backdrop/2x-tile/": 640,
+          "/media/images/backdrop/tile/": 360
+        },
+        "rewrites": [
+          {
+            "contains": "/media/images/channel/thumb/",
+            "replace": "/media/images/channel/mobile/"
+          },
+          {
+            "contains": "/media/images/channel/2x-thumb/",
+            "replace": "/media/images/channel/mobile/"
+          },
+          {
+            "contains": "/media/images/channel/2x-desktop/",
+            "replace": "/media/images/channel/mobile/"
+          },
+          {
+            "contains": "/media/images/channel/desktop/",
+            "replace": "/media/images/channel/mobile/"
+          },
+          {
+            "contains": "/media/images/backdrop/hero-2x-desktop/",
+            "replace": "/media/images/backdrop/desktop/"
+          },
+          {
+            "contains": "/media/images/backdrop/2x-desktop/",
+            "replace": "/media/images/backdrop/desktop/"
+          },
+          {
+            "contains": "?format=jpg",
+            "replace": "?format=webp"
+          },
+          {
+            "contains": "&format=jpg",
+            "replace": "&format=webp"
+          }
+        ]
+      },
+      "mediaMap": {
+        "anchorSelector": "a[href*=\"/anime/\"]",
+        "idRule": "media",
+        "title": [
+          {
+            "css": ".show-title, .v2-poster__title, .v2-row__title, .continue-title, .trend-title, h6, h3",
+            "stripHidden": true
+          },
+          {
+            "css": "h6",
+            "attr": "title"
+          },
+          {
+            "context": "anchor",
+            "attr": "title"
+          },
+          {
+            "css": "img[alt]",
+            "attr": "alt"
+          },
+          {
+            "context": "anchor",
+            "css": "img[alt]",
+            "attr": "alt"
+          },
+          {
+            "context": "parent",
+            "css": "h6"
+          },
+          {
+            "context": "parent",
+            "css": "h6",
+            "attr": "title"
+          },
+          {
+            "context": "anchor"
+          }
+        ],
+        "poster": {
+          "targetWidth": 400,
+          "sources": [
+            {
+              "context": "self",
+              "selector": "picture"
+            },
+            {
+              "context": "self",
+              "selector": "img"
+            },
+            {
+              "context": "anchor",
+              "selector": "picture"
+            },
+            {
+              "context": "anchor",
+              "selector": "img"
+            }
+          ]
+        },
+        "fallbackTitleFromId": true
+      },
+      "home": {
+        "request": {
+          "url": "${baseUrl}"
+        },
+        "hero": {
+          "itemSelector": ".home-hero-slide",
+          "map": {
+            "anchorSelector": "a[href*=\"/anime/\"]",
+            "idRule": "media",
+            "title": [
+              {
+                "css": ".home-hero-title"
+              }
+            ],
+            "requireTitle": true,
+            "fallbackTitleFromId": false,
+            "poster": {
+              "targetWidth": 400,
+              "sources": [
+                {
+                  "selector": "img"
+                }
+              ]
+            },
+            "banner": {
+              "targetWidth": 1080,
+              "sources": [
+                {
+                  "selector": ".home-hero-bg"
+                },
+                {
+                  "selector": "picture"
+                }
+              ]
+            }
+          }
+        },
+        "rows": [
+          {
+            "containerSelector": "section.v2-section",
+            "title": {
+              "selectors": "h2.v2-head__title, .v2-head__title, h2"
+            },
+            "itemQueries": [
+              {
+                "within": ".tab-pane.active",
+                "selector": "a.v2-poster"
+              },
+              {
+                "selector": "a.v2-poster"
+              },
+              {
+                "within": ".tab-pane.active",
+                "selector": "a.show-card, div.card.cover-card"
+              }
+            ]
+          },
+          {
+            "containerSelector": ".v2-listcard",
+            "title": {
+              "selectors": ".v2-listcard__title"
+            },
+            "itemQueries": [
+              {
+                "selector": "a.v2-row"
+              }
+            ]
+          },
+          {
+            "containerSelector": "section.trending-widget",
+            "title": {
+              "fallback": "Angesagt"
+            },
+            "itemQueries": [
+              {
+                "selector": "article.trend-card, .trend-card, .swiper-slide"
+              }
+            ]
+          },
+          {
+            "containerSelector": "section.new-shows-slider",
+            "title": {
+              "selectors": "h2, h3, h4, h5",
+              "fallback": "Neu"
+            },
+            "itemQueries": [
+              {
+                "selector": "article.continue-card, .swiper-slide"
+              }
+            ]
+          },
+          {
+            "containerSelector": "#discover-blocks .col",
+            "title": {
+              "selectors": "h4, h3, h5"
+            },
+            "itemQueries": [
+              {
+                "selector": "li"
+              }
+            ]
+          },
+          {
+            "containerSelector": "div.carousel",
+            "title": {
+              "selectors": "h2, h3, h4, .section-title",
+              "previousSibling": {
+                "select": "h2, h3, h4"
+              }
+            },
+            "itemQueries": [
+              {
+                "selector": ".coverListItem, .swiper-slide"
+              }
+            ]
+          }
+        ]
+      },
+      "search": {
+        "minLength": 2,
+        "sources": [
+          {
+            "type": "html",
+            "request": {
+              "url": "${baseUrl}suche",
+              "query": {
+                "term": "${query}",
+                "type": "shows"
+              }
+            },
+            "itemSelector": "div.card.cover-card, a.show-card, .coverListItem"
+          }
+        ],
+        "pagination": {
+          "param": "page"
+        },
+        "yearFilter": {
+          "clientSide": true,
+          "detailRegex": "/jahr/((?:19|20)\\d{2})"
+        }
+      },
+      "genres": {
+        "request": {
+          "url": "${baseUrl}"
+        },
+        "itemSelector": "a[href*=/genre/]",
+        "id": {
+          "attr": "href",
+          "rule": "genre"
+        },
+        "name": {
+          "attr": "text"
+        },
+        "filter": {
+          "excludeClass": [
+            "lang-chip"
+          ],
+          "idNotIn": [
+            "gersub",
+            "gerdub",
+            "engsub",
+            "engdub",
+            "germansub",
+            "gersubs"
+          ],
+          "idNotContains": [
+            "sub",
+            "dub"
+          ],
+          "nameMaxLength": 40,
+          "nameNotContainsIgnoreCase": [
+            "Synchronisation",
+            "Untertitel"
+          ]
+        }
+      },
+      "genre": {
+        "request": {
+          "url": "${baseUrl}${genreId}"
+        },
+        "itemSelector": "a.show-card, div.card.cover-card, .coverListItem",
+        "pagination": {
+          "param": "page"
+        },
+        "yearFilter": {
+          "params": [
+            "prod_start",
+            "prod_end"
+          ]
+        }
+      },
+      "details": {
+        "request": {
+          "url": "${baseUrl}${media.id}"
+        },
+        "title": [
+          {
+            "css": "h1"
+          }
+        ],
+        "overview": [
+          {
+            "css": "[data-desc-body]"
+          },
+          {
+            "css": ".description-text"
+          },
+          {
+            "css": ".series-description"
+          }
+        ],
+        "genres": {
+          "selectors": [
+            "a[href*=/genre/]"
+          ],
+          "filter": {
+            "excludeClass": [
+              "lang-chip"
+            ],
+            "excludeAncestorClass": [
+              "series-hero__langs"
+            ],
+            "idNotIn": [
+              "gersub",
+              "gerdub",
+              "engsub",
+              "engdub",
+              "germansub",
+              "gersubs"
+            ],
+            "idNotContains": [
+              "sub",
+              "dub"
+            ],
+            "nameNotContainsIgnoreCase": [
+              "Synchronisation",
+              "Untertitel"
+            ]
+          }
+        },
+        "cast": [
+          {
+            "selector": "li.series-group:contains(Besetzung) a, .series-group:contains(Besetzung) a"
+          },
+          {
+            "selector": "a[href*=/schauspieler/]"
+          }
+        ],
+        "year": [
+          {
+            "css": "a[href*=/jahr/]"
+          },
+          {
+            "css": ".series-hero, .series-info",
+            "regex": "\\b(19|20)\\d{2}\\b"
+          }
+        ],
+        "seasons": {
+          "selector": "a[href*=/staffel-], a[href*=/filme]",
+          "pathRegex": "(?i)(/staffel-\\d+|/filme)$",
+          "numberRegex": "(?i)/staffel-(\\d+)$",
+          "movieSuffix": "/filme",
+          "movieNumber": 0,
+          "labelPrefix": "Staffel",
+          "moviesLabel": "Filme",
+          "movieLast": true
+        },
+        "poster": {
+          "targetWidth": 400,
+          "sources": [
+            {
+              "context": "doc",
+              "selector": ".series-hero__poster"
+            },
+            {
+              "context": "doc",
+              "selector": ".show-cover"
+            }
+          ]
+        },
+        "banner": {
+          "targetWidth": 1080,
+          "sources": [
+            {
+              "context": "doc",
+              "selector": ".backdrop-picture"
+            },
+            {
+              "context": "doc",
+              "selector": ".series-hero__bg"
+            }
+          ]
+        },
+        "isMovie": false
+      },
+      "episodes": {
+        "request": {
+          "url": "${baseUrl}${seasonId}"
+        },
+        "rowSelector": "tr.episode-row",
+        "href": [
+          {
+            "attr": "onclick",
+            "regex": "window\\.location\\s*=\\s*'([^']+)'",
+            "group": 1
+          },
+          {
+            "css": "a[href*=/episode-]",
+            "attr": "href"
+          }
+        ],
+        "number": [
+          {
+            "css": ".episode-number-cell",
+            "transforms": [
+              "int"
+            ]
+          }
+        ],
+        "numberFromPathRegex": "episode-(\\d+)",
+        "title": [
+          {
+            "css": ".episode-title-ger"
+          },
+          {
+            "css": ".episode-title-eng"
+          }
+        ],
+        "originalTitle": [
+          {
+            "css": ".episode-title-eng"
+          }
+        ],
+        "providers": {
+          "css": ".episode-watch-cell img[alt]",
+          "attr": "alt",
+          "all": true,
+          "distinct": true
+        },
+        "titleFallbackPrefix": "Episode"
+      },
+      "servers": {
+        "pageIdMode": "episodeOrMedia",
+        "refererMode": "page",
+        "request": {
+          "url": "${baseUrl}${pageId}",
+          "referer": "${baseUrl}${media.id}"
+        },
+        "itemSelector": "[data-play-url]",
+        "itemFields": {
+          "playUrl": {
+            "attr": "data-play-url"
+          },
+          "provider": {
+            "attr": "data-provider-name",
+            "default": "Hoster"
+          },
+          "language": {
+            "attr": "data-language-label",
+            "default": "Deutsch"
+          }
+        },
+        "dedupeStages": [
+          [
+            "playUrl"
+          ],
+          [
+            "provider",
+            "languageLabel"
+          ]
+        ]
+      },
+      "resolve": {
+        "type": "siteGate",
+        "cloudflareMarkers": [
+          "Just a moment",
+          "challenge-platform",
+          "cf-chl-",
+          "cf-turnstile",
+          "challenges.cloudflare.com",
+          "cf-browser-verification",
+          "challenge-running"
+        ],
+        "gate": {
+          "redirectPatterns": [
+            {
+              "regex": "window\\.location\\.href\\s*=\\s*['\"]([^'\"]+)['\"]",
+              "group": 1
+            },
+            {
+              "regex": "location\\.replace\\(\\s*['\"]([^'\"]+)['\"]",
+              "group": 1
+            },
+            {
+              "regex": "document\\.location\\s*=\\s*['\"]([^'\"]+)['\"]",
+              "group": 1
+            },
+            {
+              "regex": "content=[\"']\\s*\\d+\\s*;\\s*url=([^\"'>]+)",
+              "group": 1
+            }
+          ],
+          "formSelectors": [
+            "#player-prepare-form",
+            "form[method=POST]"
+          ],
+          "csrfInputSelector": "input[name=_token]",
+          "csrfMetaSelector": "meta[name=csrf-token]",
+          "tokenInputSelector": "input[name=t]",
+          "tokenQueryParam": "t",
+          "tierSelector": "#episode-redirect-gate-root",
+          "tierAttr": "data-redirect-gate-tier",
+          "turnstileTier": "turnstile",
+          "turnstileMarkers": [
+            "cf-turnstile"
+          ],
+          "turnstileNoAltchaMarker": "turnstile-sitekey",
+          "altchaTier": "altcha",
+          "altchaMarker": "data-altcha-challenge-url",
+          "altchaUrlSelector": "[data-altcha-challenge-url]",
+          "altchaUrlAttr": "data-altcha-challenge-url",
+          "altchaDefaultUrl": "${baseUrl}api/inline/verify-init",
+          "altchaSubmitUrl": "${baseUrl}r",
+          "failureMessage": "${provider}: Verifizierung fehlgeschlagen"
+        }
+      }
+    },
+    {
+      "id": "serienstream",
+      "name": "SerienStream",
+      "version": "1.0.0",
+      "kind": "series",
+      "baseUrl": "https://serienstream.to/",
+      "language": "de",
+      "color": "#E5484D",
+      "icon": "assets/serienstream.webp",
+      "darkText": true,
+      "capabilities": {
+        "episodeArt": true,
+        "shikimoriFallback": false,
+        "animeSkip": false
+      },
+      "idRules": {
+        "media": {
+          "type": "pathSegment",
+          "marker": "serie/"
+        },
+        "genre": {
+          "type": "lastSegment",
+          "prefix": "genre/"
+        }
+      },
+      "hiddenTextSelectors": [
+        ".visually-hidden",
+        ".sr-only",
+        ".visually-hidden-focusable"
+      ],
+      "imagePolicy": {
+        "widthHintsContains": {
+          "/media/images/channel/thumb/": 72,
+          "/media/images/channel/2x-thumb/": 144,
+          "/media/images/channel/mobile/": 375,
+          "/media/images/channel/tablet/": 768,
+          "/media/images/channel/desktop/": 1024,
+          "/media/images/channel/2x-desktop/": 2048,
+          "/media/images/backdrop/mobile/": 375,
+          "/media/images/backdrop/tablet/": 768,
+          "/media/images/backdrop/desktop/": 1024,
+          "/media/images/backdrop/2x-desktop/": 2048,
+          "/media/images/backdrop/hero-2x-desktop/": 2880,
+          "/media/images/backdrop/2x-tile/": 640,
+          "/media/images/backdrop/tile/": 360
+        },
+        "rewrites": [
+          {
+            "contains": "/media/images/channel/thumb/",
+            "replace": "/media/images/channel/mobile/"
+          },
+          {
+            "contains": "/media/images/channel/2x-thumb/",
+            "replace": "/media/images/channel/mobile/"
+          },
+          {
+            "contains": "/media/images/channel/2x-desktop/",
+            "replace": "/media/images/channel/mobile/"
+          },
+          {
+            "contains": "/media/images/channel/desktop/",
+            "replace": "/media/images/channel/mobile/"
+          },
+          {
+            "contains": "/media/images/backdrop/hero-2x-desktop/",
+            "replace": "/media/images/backdrop/desktop/"
+          },
+          {
+            "contains": "/media/images/backdrop/2x-desktop/",
+            "replace": "/media/images/backdrop/desktop/"
+          },
+          {
+            "contains": "?format=jpg",
+            "replace": "?format=webp"
+          },
+          {
+            "contains": "&format=jpg",
+            "replace": "&format=webp"
+          }
+        ]
+      },
+      "mediaMap": {
+        "anchorSelector": "a[href*=\"/serie/\"]",
+        "idRule": "media",
+        "title": [
+          {
+            "css": ".show-title, .v2-poster__title, .v2-row__title, .continue-title, .trend-title, h6, h3",
+            "stripHidden": true
+          },
+          {
+            "css": "h6",
+            "attr": "title"
+          },
+          {
+            "context": "anchor",
+            "attr": "title"
+          },
+          {
+            "css": "img[alt]",
+            "attr": "alt"
+          },
+          {
+            "context": "anchor",
+            "css": "img[alt]",
+            "attr": "alt"
+          },
+          {
+            "context": "parent",
+            "css": "h6"
+          },
+          {
+            "context": "parent",
+            "css": "h6",
+            "attr": "title"
+          },
+          {
+            "context": "anchor"
+          }
+        ],
+        "poster": {
+          "targetWidth": 400,
+          "sources": [
+            {
+              "context": "self",
+              "selector": "picture"
+            },
+            {
+              "context": "self",
+              "selector": "img"
+            },
+            {
+              "context": "anchor",
+              "selector": "picture"
+            },
+            {
+              "context": "anchor",
+              "selector": "img"
+            }
+          ]
+        },
+        "fallbackTitleFromId": true
+      },
+      "home": {
+        "request": {
+          "url": "${baseUrl}"
+        },
+        "hero": {
+          "itemSelector": ".home-hero-slide",
+          "map": {
+            "anchorSelector": "a[href*=\"/serie/\"]",
+            "idRule": "media",
+            "title": [
+              {
+                "css": ".home-hero-title"
+              }
+            ],
+            "requireTitle": true,
+            "fallbackTitleFromId": false,
+            "poster": {
+              "targetWidth": 400,
+              "sources": [
+                {
+                  "selector": "img"
+                }
+              ]
+            },
+            "banner": {
+              "targetWidth": 1080,
+              "sources": [
+                {
+                  "selector": ".home-hero-bg"
+                },
+                {
+                  "selector": "picture"
+                }
+              ]
+            }
+          }
+        },
+        "rows": [
+          {
+            "containerSelector": "section.v2-section",
+            "title": {
+              "selectors": "h2.v2-head__title, .v2-head__title, h2"
+            },
+            "itemQueries": [
+              {
+                "within": ".tab-pane.active",
+                "selector": "a.v2-poster"
+              },
+              {
+                "selector": "a.v2-poster"
+              },
+              {
+                "within": ".tab-pane.active",
+                "selector": "a.show-card, div.card.cover-card"
+              }
+            ]
+          },
+          {
+            "containerSelector": ".v2-listcard",
+            "title": {
+              "selectors": ".v2-listcard__title"
+            },
+            "itemQueries": [
+              {
+                "selector": "a.v2-row"
+              }
+            ]
+          },
+          {
+            "containerSelector": "section.trending-widget",
+            "title": {
+              "fallback": "Angesagt"
+            },
+            "itemQueries": [
+              {
+                "selector": "article.trend-card, .trend-card, .swiper-slide"
+              }
+            ]
+          },
+          {
+            "containerSelector": "section.new-shows-slider",
+            "title": {
+              "selectors": "h2, h3, h4, h5",
+              "fallback": "Neu"
+            },
+            "itemQueries": [
+              {
+                "selector": "article.continue-card, .swiper-slide"
+              }
+            ]
+          },
+          {
+            "containerSelector": "#discover-blocks .col",
+            "title": {
+              "selectors": "h4, h3, h5"
+            },
+            "itemQueries": [
+              {
+                "selector": "li"
+              }
+            ]
+          },
+          {
+            "containerSelector": "div.carousel",
+            "title": {
+              "selectors": "h2, h3, h4, .section-title",
+              "previousSibling": {
+                "select": "h2, h3, h4"
+              }
+            },
+            "itemQueries": [
+              {
+                "selector": ".coverListItem, .swiper-slide"
+              }
+            ]
+          }
+        ]
+      },
+      "search": {
+        "minLength": 2,
+        "sources": [
+          {
+            "type": "html",
+            "request": {
+              "url": "${baseUrl}suche",
+              "query": {
+                "term": "${query}"
+              }
+            },
+            "itemSelector": "div.card.cover-card, a.show-card, .coverListItem"
+          }
+        ],
+        "pagination": {
+          "param": "page"
+        },
+        "yearFilter": {
+          "clientSide": true,
+          "detailRegex": "/jahr/((?:19|20)\\d{2})"
+        }
+      },
+      "genres": {
+        "request": {
+          "url": "${baseUrl}"
+        },
+        "itemSelector": "a[href*=/genre/]",
+        "id": {
+          "attr": "href",
+          "rule": "genre"
+        },
+        "name": {
+          "attr": "text"
+        },
+        "filter": {
+          "excludeClass": [
+            "lang-chip"
+          ],
+          "idNotIn": [
+            "gersub",
+            "gerdub",
+            "engsub",
+            "engdub",
+            "germansub",
+            "gersubs"
+          ],
+          "idNotContains": [
+            "sub",
+            "dub"
+          ],
+          "nameMaxLength": 40,
+          "nameNotContainsIgnoreCase": [
+            "Synchronisation",
+            "Untertitel"
+          ]
+        }
+      },
+      "genre": {
+        "request": {
+          "url": "${baseUrl}${genreId}"
+        },
+        "itemSelector": "a.show-card, div.card.cover-card, .coverListItem",
+        "pagination": {
+          "param": "page"
+        },
+        "yearFilter": {
+          "params": [
+            "prod_start",
+            "prod_end"
+          ]
+        }
+      },
+      "details": {
+        "request": {
+          "url": "${baseUrl}${media.id}"
+        },
+        "title": [
+          {
+            "css": "h1"
+          }
+        ],
+        "overview": [
+          {
+            "css": "[data-desc-body]"
+          },
+          {
+            "css": ".description-text"
+          },
+          {
+            "css": ".series-description"
+          }
+        ],
+        "genres": {
+          "selectors": [
+            "a[href*=/genre/]"
+          ],
+          "filter": {
+            "excludeClass": [
+              "lang-chip"
+            ],
+            "excludeAncestorClass": [
+              "series-hero__langs"
+            ],
+            "idNotIn": [
+              "gersub",
+              "gerdub",
+              "engsub",
+              "engdub",
+              "germansub",
+              "gersubs"
+            ],
+            "idNotContains": [
+              "sub",
+              "dub"
+            ],
+            "nameNotContainsIgnoreCase": [
+              "Synchronisation",
+              "Untertitel"
+            ]
+          }
+        },
+        "cast": [
+          {
+            "selector": "li.series-group:contains(Besetzung) a, .series-group:contains(Besetzung) a"
+          },
+          {
+            "selector": "a[href*=/schauspieler/]"
+          }
+        ],
+        "year": [
+          {
+            "css": "a[href*=/jahr/]"
+          },
+          {
+            "css": ".series-hero, .series-info",
+            "regex": "\\b(19|20)\\d{2}\\b"
+          }
+        ],
+        "seasons": {
+          "selector": "a[href*=/staffel-], a[href*=/filme]",
+          "pathRegex": "(?i)(/staffel-\\d+|/filme)$",
+          "numberRegex": "(?i)/staffel-(\\d+)$",
+          "movieSuffix": "/filme",
+          "movieNumber": 0,
+          "labelPrefix": "Staffel",
+          "moviesLabel": "Filme",
+          "movieLast": true
+        },
+        "poster": {
+          "targetWidth": 400,
+          "sources": [
+            {
+              "context": "doc",
+              "selector": ".series-hero__poster"
+            },
+            {
+              "context": "doc",
+              "selector": ".show-cover"
+            }
+          ]
+        },
+        "banner": {
+          "targetWidth": 1080,
+          "sources": [
+            {
+              "context": "doc",
+              "selector": ".backdrop-picture"
+            },
+            {
+              "context": "doc",
+              "selector": ".series-hero__bg"
+            }
+          ]
+        },
+        "isMovie": false
+      },
+      "episodes": {
+        "request": {
+          "url": "${baseUrl}${seasonId}"
+        },
+        "rowSelector": "tr.episode-row",
+        "href": [
+          {
+            "attr": "onclick",
+            "regex": "window\\.location\\s*=\\s*'([^']+)'",
+            "group": 1
+          },
+          {
+            "css": "a[href*=/episode-]",
+            "attr": "href"
+          }
+        ],
+        "number": [
+          {
+            "css": ".episode-number-cell",
+            "transforms": [
+              "int"
+            ]
+          }
+        ],
+        "numberFromPathRegex": "episode-(\\d+)",
+        "title": [
+          {
+            "css": ".episode-title-ger"
+          },
+          {
+            "css": ".episode-title-eng"
+          }
+        ],
+        "originalTitle": [
+          {
+            "css": ".episode-title-eng"
+          }
+        ],
+        "providers": {
+          "css": ".episode-watch-cell img[alt]",
+          "attr": "alt",
+          "all": true,
+          "distinct": true
+        },
+        "titleFallbackPrefix": "Episode"
+      },
+      "servers": {
+        "pageIdMode": "episodeOrMedia",
+        "refererMode": "page",
+        "request": {
+          "url": "${baseUrl}${pageId}",
+          "referer": "${baseUrl}${media.id}"
+        },
+        "itemSelector": "[data-play-url]",
+        "itemFields": {
+          "playUrl": {
+            "attr": "data-play-url"
+          },
+          "provider": {
+            "attr": "data-provider-name",
+            "default": "Hoster"
+          },
+          "language": {
+            "attr": "data-language-label",
+            "default": "Deutsch"
+          }
+        },
+        "dedupeStages": [
+          [
+            "playUrl"
+          ],
+          [
+            "provider",
+            "languageLabel"
+          ]
+        ]
+      },
+      "resolve": {
+        "type": "siteGate",
+        "cloudflareMarkers": [
+          "Just a moment",
+          "challenge-platform",
+          "cf-chl-",
+          "cf-turnstile",
+          "challenges.cloudflare.com",
+          "cf-browser-verification",
+          "challenge-running"
+        ],
+        "gate": {
+          "redirectPatterns": [
+            {
+              "regex": "window\\.location\\.href\\s*=\\s*['\"]([^'\"]+)['\"]",
+              "group": 1
+            },
+            {
+              "regex": "location\\.replace\\(\\s*['\"]([^'\"]+)['\"]",
+              "group": 1
+            },
+            {
+              "regex": "document\\.location\\s*=\\s*['\"]([^'\"]+)['\"]",
+              "group": 1
+            },
+            {
+              "regex": "content=[\"']\\s*\\d+\\s*;\\s*url=([^\"'>]+)",
+              "group": 1
+            }
+          ],
+          "formSelectors": [
+            "#player-prepare-form",
+            "form[method=POST]"
+          ],
+          "csrfInputSelector": "input[name=_token]",
+          "csrfMetaSelector": "meta[name=csrf-token]",
+          "tokenInputSelector": "input[name=t]",
+          "tokenQueryParam": "t",
+          "tierSelector": "#episode-redirect-gate-root",
+          "tierAttr": "data-redirect-gate-tier",
+          "turnstileTier": "turnstile",
+          "turnstileMarkers": [
+            "cf-turnstile"
+          ],
+          "turnstileNoAltchaMarker": "turnstile-sitekey",
+          "altchaTier": "altcha",
+          "altchaMarker": "data-altcha-challenge-url",
+          "altchaUrlSelector": "[data-altcha-challenge-url]",
+          "altchaUrlAttr": "data-altcha-challenge-url",
+          "altchaDefaultUrl": "${baseUrl}api/inline/verify-init",
+          "altchaSubmitUrl": "${baseUrl}r",
+          "failureMessage": "${provider}: Verifizierung fehlgeschlagen"
+        }
+      }
+    },
+    {
+      "id": "filmo",
+      "name": "Filmo",
+      "version": "1.0.0",
+      "kind": "movie",
+      "baseUrl": "https://filmo.to/",
+      "language": "de",
+      "color": "#A8E063",
+      "icon": "assets/filmo.webp",
+      "darkText": true,
+      "capabilities": {
+        "episodeArt": false,
+        "shikimoriFallback": false,
+        "animeSkip": false
+      },
+      "idRules": {
+        "media": {
+          "type": "pathSegment",
+          "marker": "movies/"
+        },
+        "genre": {
+          "type": "fullPath",
+          "requirePrefix": "genres/"
+        }
+      },
+      "imagePolicy": {
+        "widthHintsRegex": [
+          {
+            "pattern": "/img/backdrop/hero-sx(\\d+)/",
+            "group": 1
+          }
+        ],
+        "widthHintsContains": {
+          "/img/poster/poster-grid/": 220,
+          "/img/poster/poster-tile/": 300,
+          "/img/poster/2x-poster-grid/": 440,
+          "/img/poster/tile-md/": 480,
+          "/img/poster/2x-poster-tile/": 600,
+          "/img/poster/2x-tile-md/": 960,
+          "/img/poster/tile-lg/": 640,
+          "/img/poster/2x-tile/": 720,
+          "/img/poster/desktop/": 1024,
+          "/img/poster/2x-desktop/": 2048,
+          "/img/poster/tile/": 360,
+          "/img/backdrop/tile-md/": 480,
+          "/img/backdrop/tile-lg/": 640,
+          "/img/backdrop/tile/": 360,
+          "/img/backdrop/tv/": 1920
+        },
+        "rewrites": [
+          {
+            "regex": "filmo\\.to/img/poster/[a-z0-9-]+/",
+            "replace": "filmo.to/img/poster/tile/"
+          },
+          {
+            "regex": "filmo\\.to/img/backdrop/hero-sx(\\d+)/",
+            "group": 1,
+            "groupGreaterThan": 1080,
+            "replace": "filmo.to/img/backdrop/hero-sx1080/"
+          },
+          {
+            "contains": "?format=jpg",
+            "replace": "?format=webp"
+          },
+          {
+            "contains": "&format=jpg",
+            "replace": "?format=webp"
+          }
+        ]
+      },
+      "mediaMap": {
+        "anchorSelector": "a[href*=/movies/]",
+        "scopeClosest": [
+          ".swiper-slide",
+          ".video-card",
+          ".movie-poster-grid-card",
+          ".popular-spotlight-card",
+          "article"
+        ],
+        "idRule": "media",
+        "title": [
+          {
+            "context": "scope",
+            "css": ".swiper-card-title, .video-card__title, .movie-poster-grid-card__title, .popular-spotlight-card__title"
+          },
+          {
+            "context": "anchor",
+            "attr": "aria-label"
+          },
+          {
+            "context": "scope",
+            "css": "img[alt]",
+            "attr": "alt"
+          },
+          {
+            "context": "anchor",
+            "css": "img[alt]",
+            "attr": "alt"
+          }
+        ],
+        "imageRole": {
+          "sources": [
+            {
+              "context": "scope",
+              "selector": "picture"
+            },
+            {
+              "context": "scope",
+              "selector": "img"
+            },
+            {
+              "context": "anchor",
+              "selector": "picture"
+            },
+            {
+              "context": "anchor",
+              "selector": "img"
+            }
+          ],
+          "posterTargetWidth": 400,
+          "backdropTargetWidth": 1080,
+          "posterMarker": "/img/poster/"
+        },
+        "fallbackTitleFromId": true
+      },
+      "home": {
+        "request": {
+          "url": "${baseUrl}"
+        },
+        "hero": {
+          "itemSelector": "h2[aria-label] a[href*=/movies/], .swiper-hero-layout h2 a[href*=/movies/]",
+          "map": {
+            "anchorSelector": "a[href*=/movies/]",
+            "idRule": "media",
+            "title": [
+              {
+                "context": "closest:h2",
+                "attr": "aria-label"
+              },
+              {
+                "context": "anchor"
+              }
+            ],
+            "requireTitle": true,
+            "fallbackTitleFromId": false,
+            "banner": {
+              "targetWidth": 1080,
+              "sources": [
+                {
+                  "context": "closest:.swiper-slide",
+                  "selector": "picture"
+                },
+                {
+                  "context": "closest:.swiper-slide",
+                  "selector": "img"
+                }
+              ]
+            }
+          }
+        },
+        "rows": [
+          {
+            "containerSelector": ".video-row",
+            "title": {
+              "selectors": ".default-flex-wrapper h3, .default-flex-wrapper h2, h3, h2",
+              "ownText": true,
+              "labelSelector": "a[aria-label]",
+              "labelAttr": "aria-label",
+              "previousSibling": {
+                "select": "h2, h3",
+                "ownText": true,
+                "fallbackText": true,
+                "skipContains": [
+                  "Mehr anzeigen"
+                ]
+              },
+              "fallback": "Filme"
+            },
+            "itemQueries": [
+              {
+                "selector": "a.video-card[href*=/movies/], a.movie-poster-grid-card[href*=/movies/], a.popular-spotlight-card__link[href*=/movies/], .swiper-slide a[href*=/movies/]"
+              }
+            ],
+            "enrichPoster": {
+              "linkSelector": "a[href*=/collections/]",
+              "itemSelector": "a.movie-poster-grid-card[href*=/movies/], a.video-card[href*=/movies/], a.popular-spotlight-card__link[href*=/movies/]",
+              "posterMarker": "/img/poster/",
+              "cacheTtlMs": 1800000,
+              "emptyTtlMs": 120000,
+              "concurrency": 3
+            }
+          }
+        ],
+        "fallbackRow": {
+          "itemSelector": "a[href*=/movies/]",
+          "take": 30,
+          "title": "Filme"
+        }
+      },
+      "search": {
+        "minLength": 1,
+        "concurrent": true,
+        "sources": [
+          {
+            "type": "json",
+            "request": {
+              "url": "${baseUrl}search/suggest",
+              "query": {
+                "q": "${query}"
+              },
+              "headers": {
+                "Accept": "application/json",
+                "X-Requested-With": "XMLHttpRequest"
+              }
+            },
+            "arrayPath": "movies",
+            "merge": "putIfAbsent",
+            "jsonMap": {
+              "id": {
+                "jsonPath": "url",
+                "rule": "media"
+              },
+              "title": [
+                {
+                  "jsonPath": "title"
+                },
+                {
+                  "jsonPath": "url",
+                  "rule": "media",
+                  "transforms": [
+                    "afterLastSlash"
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "type": "html",
+            "request": {
+              "url": "${baseUrl}search",
+              "query": {
+                "q": "${query}"
+              }
+            },
+            "itemSelector": "a.video-card[href*=/movies/], a.movie-poster-grid-card[href*=/movies/], a.popular-spotlight-card__link[href*=/movies/], .search-results a[href*=/movies/]",
+            "merge": "overwrite"
+          }
+        ],
+        "yearFilter": {
+          "clientSide": true,
+          "detailRegex": "Erscheinungsdatum[\\s\\S]{0,1500}?((?:19|20)\\d{2})"
+        }
+      },
+      "genres": {
+        "request": {
+          "url": "${baseUrl}genres"
+        },
+        "itemSelector": "a[href*=/genres/]",
+        "id": {
+          "attr": "href",
+          "rule": "genre"
+        },
+        "name": {
+          "attr": "text"
+        },
+        "filter": {
+          "requireIdPrefix": "genres/"
+        },
+        "nameFallbackFromIdSlug": true
+      },
+      "genre": {
+        "request": {
+          "url": "${baseUrl}${genreId}"
+        },
+        "itemSelector": "a.video-card[href*=/movies/], a.movie-poster-grid-card[href*=/movies/], a.popular-spotlight-card__link[href*=/movies/], .swiper-slide a[href*=/movies/]",
+        "pagination": {
+          "param": "page"
+        },
+        "yearFilter": {
+          "params": [
+            "year"
+          ]
+        }
+      },
+      "details": {
+        "request": {
+          "url": "${baseUrl}${media.id}"
+        },
+        "title": [
+          {
+            "css": "h1"
+          }
+        ],
+        "overview": [
+          {
+            "css": "meta[property=og:description]",
+            "attr": "content"
+          },
+          {
+            "css": "meta[name=description]",
+            "attr": "content"
+          }
+        ],
+        "genres": {
+          "selectors": [
+            "dl.ft-meta-definition-list:has(dt:contains(Genres)) dd a[href*=/genres/]",
+            "dd.entry-description a[href*=/genres/]",
+            "p:has(strong:contains(Genres)) a[href*=/genres/]"
+          ]
+        },
+        "cast": [
+          {
+            "selector": "dl.ft-meta-definition-list:has(dt:contains(Darsteller)) dd a[href*=/people/]"
+          },
+          {
+            "selector": "li:contains(Darsteller) a[href*=/people/]"
+          },
+          {
+            "selector": "a[href*=/people/]",
+            "take": 12
+          }
+        ],
+        "year": [
+          {
+            "css": "dl.ft-meta-definition-list:has(dt:contains(Erscheinungsdatum)) dd",
+            "regex": "(19|20)\\d{2}"
+          },
+          {
+            "css": "li:contains(Erscheinungsdatum)",
+            "regex": "(19|20)\\d{2}"
+          }
+        ],
+        "rating": {
+          "context": "doc",
+          "attr": "text",
+          "regex": "IMDb\\s*([0-9]+[.,][0-9]+)\\s*/\\s*10",
+          "group": 1,
+          "ignoreCase": true,
+          "transforms": [
+            "replaceCommaDot"
+          ]
+        },
+        "poster": {
+          "targetWidth": 400,
+          "sources": [
+            {
+              "context": "doc",
+              "selector": "img[src*=/img/poster/]"
+            }
+          ]
+        },
+        "posterFallbackValue": {
+          "css": "meta[property=og:image]",
+          "attr": "content"
+        },
+        "banner": {
+          "targetWidth": 1080,
+          "sources": [
+            {
+              "context": "doc",
+              "selector": "img[src*=/img/backdrop/]"
+            }
+          ]
+        },
+        "isMovie": true
+      },
+      "servers": {
+        "pageIdMode": "media",
+        "refererMode": "media",
+        "request": {
+          "url": "${baseUrl}${pageId}"
+        },
+        "rows": {
+          "rowSelector": ".provider-row",
+          "language": {
+            "css": ".provider-row__lang",
+            "default": "Deutsch"
+          },
+          "itemSelector": "[data-p]",
+          "itemFields": {
+            "playUrl": {
+              "attr": "data-p"
+            },
+            "provider": {
+              "attr": "aria-label",
+              "fallback": [
+                {
+                  "css": ".provider-chip__name"
+                },
+                {
+                  "constant": "Hoster"
+                }
+              ]
+            },
+            "quality": {
+              "selector": ".provider-chip__metadata-tag",
+              "regexes": [
+                "(?i)^\\d{3,4}p$",
+                "(?i)^(4k|uhd|hd)$"
+              ]
+            }
+          }
+        },
+        "dedupeStages": [
+          [
+            "playUrl"
+          ]
+        ]
+      },
+      "resolve": {
+        "type": "tokenExchange",
+        "pageUrl": "${baseUrl}${server.refererPath}",
+        "csrfSelector": "meta[name=csrf-token]",
+        "csrfAttr": "content",
+        "cookieName": "XSRF-TOKEN",
+        "cookieUrl": "${baseUrl}",
+        "cookieDecode": true,
+        "tokenUrl": "${baseUrl}n",
+        "tokenJsonField": "x",
+        "tokenBodyField": "p",
+        "tokenBodyValue": "${server.playUrl}",
+        "tokenHeaders": {
+          "X-CSRF-TOKEN": "${csrf}",
+          "X-XSRF-TOKEN": "${xsrf}",
+          "Origin": "${origin}",
+          "X-Requested-With": "XMLHttpRequest"
+        },
+        "openUrl": "${baseUrl}n/${token}",
+        "openReferer": "${pageUrl}",
+        "openClient": "hostNoRedirect",
+        "openHeaders": {
+          "Accept": "text/html,application/xhtml+xml,*/*;q=0.8"
+        },
+        "locationHeader": "Location",
+        "locationFallbacks": [
+          {
+            "context": "html",
+            "regex": "window\\.location(?:\\.href)?\\s*=\\s*['\"]([^'\"]+)['\"]",
+            "group": 1
+          },
+          {
+            "css": "meta[http-equiv=refresh]",
+            "attr": "content",
+            "substringAfter": "url=",
+            "trimChars": "'\""
+          },
+          {
+            "css": "a.open[href]",
+            "attr": "href"
+          }
+        ],
+        "errorMissingSession": "Filmo: Session-Cookie fehlt",
+        "errorMissingToken": "Filmo: Stream-Token fehlt",
+        "errorMissingHoster": "Filmo: Hoster-Adresse fehlt"
+      }
+    }
+  ]
+}
