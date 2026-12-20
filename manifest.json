@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "id": "kawa-default",
   "name": "Kawa Standardquellen",
-  "version": "1.0.0",
-  "updatedAt": "2026-12-18",
+  "version": "1.1.2",
+  "updatedAt": "2026-12-20",
   "sources": [
     {
       "id": "aniworld",
@@ -1596,6 +1596,1384 @@
         "errorMissingSession": "Filmo: Session-Cookie fehlt",
         "errorMissingToken": "Filmo: Stream-Token fehlt",
         "errorMissingHoster": "Filmo: Hoster-Adresse fehlt"
+      }
+    },
+    {
+      "id": "hdfilme",
+      "name": "HDFilme",
+      "version": "1.0.0",
+      "kind": "series",
+      "baseUrl": "https://hd-filme.stream/",
+      "language": "de",
+      "color": "#E53935",
+      "icon": "assets/hdfilme.webp",
+      "darkText": true,
+      "capabilities": {
+        "episodeArt": false,
+        "shikimoriFallback": false,
+        "animeSkip": false
+      },
+      "idRules": {
+        "media": {
+          "type": "fullPath"
+        },
+        "genre": {
+          "type": "fullPath",
+          "requirePrefix": "genre/"
+        }
+      },
+      "imagePolicy": {
+        "widthHintsContains": {
+          "/t/p/w342/": 342,
+          "/t/p/w500/": 500,
+          "/t/p/w780/": 780,
+          "/t/p/w1280/": 1280
+        }
+      },
+      "mediaMap": {
+        "anchorSelector": "a[href]",
+        "anchorSelfIfTag": "a",
+        "idRule": "media",
+        "title": [
+          {
+            "css": ".cv-t, .cw-t"
+          },
+          {
+            "context": "anchor",
+            "attr": "title"
+          },
+          {
+            "context": "anchor",
+            "css": "img[alt]",
+            "attr": "alt"
+          }
+        ],
+        "poster": {
+          "targetWidth": 342,
+          "sources": [
+            {
+              "context": "self",
+              "selector": "img"
+            }
+          ]
+        },
+        "kind": {
+          "context": "anchor",
+          "attr": "href",
+          "regex": "/(serie|serien|filme1)/",
+          "group": 1,
+          "valueMap": {
+            "serie": "series",
+            "serien": "series",
+            "filme1": "movie"
+          }
+        },
+        "fallbackTitleFromId": true
+      },
+      "home": {
+        "request": {
+          "url": "${baseUrl}"
+        },
+        "hero": {
+          "itemSelector": ".buehne-slide",
+          "map": {
+            "anchorSelector": ".cta-row a[href], a.cta[href], a.btn-acc[href]",
+            "idRule": "media",
+            "title": [
+              {
+                "context": "self",
+                "css": ".hero-logo",
+                "attr": "alt"
+              },
+              {
+                "context": "self",
+                "css": ".hero-h2, h2"
+              }
+            ],
+            "requireTitle": true,
+            "fallbackTitleFromId": false,
+            "kind": {
+              "context": "anchor",
+              "attr": "href",
+              "regex": "/(serie|serien|filme1)/",
+              "group": 1,
+              "valueMap": {
+                "serie": "series",
+                "serien": "series",
+                "filme1": "movie"
+              }
+            },
+            "banner": {
+              "targetWidth": 1280,
+              "sources": [
+                {
+                  "context": "self",
+                  "selector": ".hero-art img"
+                },
+                {
+                  "context": "self",
+                  "selector": "img"
+                }
+              ]
+            }
+          }
+        },
+        "rows": [],
+        "fallbackRow": {
+          "itemSelector": "a.cv[href], a.cw[href]",
+          "take": 30,
+          "title": "Filme & Serien"
+        },
+        "jsonRows": [
+          {
+            "request": {
+              "url": "${baseUrl}api/riga",
+              "query": {
+                "i": "0"
+              }
+            },
+            "title": {
+              "jsonPath": "titolo"
+            },
+            "itemsPath": "items",
+            "map": {
+              "id": {
+                "jsonPath": "href",
+                "rule": "media"
+              },
+              "title": {
+                "jsonPath": "title"
+              },
+              "poster": {
+                "jsonPath": "poster"
+              },
+              "banner": {
+                "jsonPath": "sfondo"
+              },
+              "kind": {
+                "jsonPath": "serie",
+                "valueMap": {
+                  "true": "series",
+                  "false": "movie"
+                }
+              }
+            }
+          },
+          {
+            "request": {
+              "url": "${baseUrl}api/riga",
+              "query": {
+                "i": "1"
+              }
+            },
+            "title": {
+              "jsonPath": "titolo"
+            },
+            "itemsPath": "items",
+            "map": {
+              "id": {
+                "jsonPath": "href",
+                "rule": "media"
+              },
+              "title": {
+                "jsonPath": "title"
+              },
+              "poster": {
+                "jsonPath": "poster"
+              },
+              "banner": {
+                "jsonPath": "sfondo"
+              },
+              "kind": {
+                "jsonPath": "serie",
+                "valueMap": {
+                  "true": "series",
+                  "false": "movie"
+                }
+              }
+            }
+          },
+          {
+            "request": {
+              "url": "${baseUrl}api/riga",
+              "query": {
+                "i": "2"
+              }
+            },
+            "title": {
+              "jsonPath": "titolo"
+            },
+            "itemsPath": "items",
+            "map": {
+              "id": {
+                "jsonPath": "href",
+                "rule": "media"
+              },
+              "title": {
+                "jsonPath": "title"
+              },
+              "poster": {
+                "jsonPath": "poster"
+              },
+              "banner": {
+                "jsonPath": "sfondo"
+              },
+              "kind": {
+                "jsonPath": "serie",
+                "valueMap": {
+                  "true": "series",
+                  "false": "movie"
+                }
+              }
+            }
+          },
+          {
+            "request": {
+              "url": "${baseUrl}api/riga",
+              "query": {
+                "i": "3"
+              }
+            },
+            "title": {
+              "jsonPath": "titolo"
+            },
+            "itemsPath": "items",
+            "map": {
+              "id": {
+                "jsonPath": "href",
+                "rule": "media"
+              },
+              "title": {
+                "jsonPath": "title"
+              },
+              "poster": {
+                "jsonPath": "poster"
+              },
+              "banner": {
+                "jsonPath": "sfondo"
+              },
+              "kind": {
+                "jsonPath": "serie",
+                "valueMap": {
+                  "true": "series",
+                  "false": "movie"
+                }
+              }
+            }
+          },
+          {
+            "request": {
+              "url": "${baseUrl}api/riga",
+              "query": {
+                "i": "4"
+              }
+            },
+            "title": {
+              "jsonPath": "titolo"
+            },
+            "itemsPath": "items",
+            "map": {
+              "id": {
+                "jsonPath": "href",
+                "rule": "media"
+              },
+              "title": {
+                "jsonPath": "title"
+              },
+              "poster": {
+                "jsonPath": "poster"
+              },
+              "banner": {
+                "jsonPath": "sfondo"
+              },
+              "kind": {
+                "jsonPath": "serie",
+                "valueMap": {
+                  "true": "series",
+                  "false": "movie"
+                }
+              }
+            }
+          },
+          {
+            "request": {
+              "url": "${baseUrl}api/riga",
+              "query": {
+                "i": "5"
+              }
+            },
+            "title": {
+              "jsonPath": "titolo"
+            },
+            "itemsPath": "items",
+            "map": {
+              "id": {
+                "jsonPath": "href",
+                "rule": "media"
+              },
+              "title": {
+                "jsonPath": "title"
+              },
+              "poster": {
+                "jsonPath": "poster"
+              },
+              "banner": {
+                "jsonPath": "sfondo"
+              },
+              "kind": {
+                "jsonPath": "serie",
+                "valueMap": {
+                  "true": "series",
+                  "false": "movie"
+                }
+              }
+            }
+          },
+          {
+            "request": {
+              "url": "${baseUrl}api/riga",
+              "query": {
+                "i": "6"
+              }
+            },
+            "title": {
+              "jsonPath": "titolo"
+            },
+            "itemsPath": "items",
+            "map": {
+              "id": {
+                "jsonPath": "href",
+                "rule": "media"
+              },
+              "title": {
+                "jsonPath": "title"
+              },
+              "poster": {
+                "jsonPath": "poster"
+              },
+              "banner": {
+                "jsonPath": "sfondo"
+              },
+              "kind": {
+                "jsonPath": "serie",
+                "valueMap": {
+                  "true": "series",
+                  "false": "movie"
+                }
+              }
+            }
+          },
+          {
+            "request": {
+              "url": "${baseUrl}api/riga",
+              "query": {
+                "i": "7"
+              }
+            },
+            "title": {
+              "jsonPath": "titolo"
+            },
+            "itemsPath": "items",
+            "map": {
+              "id": {
+                "jsonPath": "href",
+                "rule": "media"
+              },
+              "title": {
+                "jsonPath": "title"
+              },
+              "poster": {
+                "jsonPath": "poster"
+              },
+              "banner": {
+                "jsonPath": "sfondo"
+              },
+              "kind": {
+                "jsonPath": "serie",
+                "valueMap": {
+                  "true": "series",
+                  "false": "movie"
+                }
+              }
+            }
+          },
+          {
+            "request": {
+              "url": "${baseUrl}api/riga",
+              "query": {
+                "i": "8"
+              }
+            },
+            "title": {
+              "jsonPath": "titolo"
+            },
+            "itemsPath": "items",
+            "map": {
+              "id": {
+                "jsonPath": "href",
+                "rule": "media"
+              },
+              "title": {
+                "jsonPath": "title"
+              },
+              "poster": {
+                "jsonPath": "poster"
+              },
+              "banner": {
+                "jsonPath": "sfondo"
+              },
+              "kind": {
+                "jsonPath": "serie",
+                "valueMap": {
+                  "true": "series",
+                  "false": "movie"
+                }
+              }
+            }
+          },
+          {
+            "request": {
+              "url": "${baseUrl}api/riga",
+              "query": {
+                "i": "9"
+              }
+            },
+            "title": {
+              "jsonPath": "titolo"
+            },
+            "itemsPath": "items",
+            "map": {
+              "id": {
+                "jsonPath": "href",
+                "rule": "media"
+              },
+              "title": {
+                "jsonPath": "title"
+              },
+              "poster": {
+                "jsonPath": "poster"
+              },
+              "banner": {
+                "jsonPath": "sfondo"
+              },
+              "kind": {
+                "jsonPath": "serie",
+                "valueMap": {
+                  "true": "series",
+                  "false": "movie"
+                }
+              }
+            }
+          },
+          {
+            "request": {
+              "url": "${baseUrl}api/riga",
+              "query": {
+                "i": "10"
+              }
+            },
+            "title": {
+              "jsonPath": "titolo"
+            },
+            "itemsPath": "items",
+            "map": {
+              "id": {
+                "jsonPath": "href",
+                "rule": "media"
+              },
+              "title": {
+                "jsonPath": "title"
+              },
+              "poster": {
+                "jsonPath": "poster"
+              },
+              "banner": {
+                "jsonPath": "sfondo"
+              },
+              "kind": {
+                "jsonPath": "serie",
+                "valueMap": {
+                  "true": "series",
+                  "false": "movie"
+                }
+              }
+            }
+          },
+          {
+            "request": {
+              "url": "${baseUrl}api/riga",
+              "query": {
+                "i": "11"
+              }
+            },
+            "title": {
+              "jsonPath": "titolo"
+            },
+            "itemsPath": "items",
+            "map": {
+              "id": {
+                "jsonPath": "href",
+                "rule": "media"
+              },
+              "title": {
+                "jsonPath": "title"
+              },
+              "poster": {
+                "jsonPath": "poster"
+              },
+              "banner": {
+                "jsonPath": "sfondo"
+              },
+              "kind": {
+                "jsonPath": "serie",
+                "valueMap": {
+                  "true": "series",
+                  "false": "movie"
+                }
+              }
+            }
+          },
+          {
+            "request": {
+              "url": "${baseUrl}api/riga",
+              "query": {
+                "i": "12"
+              }
+            },
+            "title": {
+              "jsonPath": "titolo"
+            },
+            "itemsPath": "items",
+            "map": {
+              "id": {
+                "jsonPath": "href",
+                "rule": "media"
+              },
+              "title": {
+                "jsonPath": "title"
+              },
+              "poster": {
+                "jsonPath": "poster"
+              },
+              "banner": {
+                "jsonPath": "sfondo"
+              },
+              "kind": {
+                "jsonPath": "serie",
+                "valueMap": {
+                  "true": "series",
+                  "false": "movie"
+                }
+              }
+            }
+          }
+        ]
+      },
+      "search": {
+        "minLength": 1,
+        "sources": [
+          {
+            "type": "json",
+            "request": {
+              "url": "${baseUrl}api/suche",
+              "query": {
+                "q": "${query}",
+                "g": "1"
+              },
+              "headers": {
+                "Referer": "${baseUrl}",
+                "Accept": "application/json"
+              }
+            },
+            "arrayPath": "righe",
+            "jsonMap": {
+              "id": {
+                "jsonPath": "url",
+                "rule": "media"
+              },
+              "title": {
+                "jsonPath": "titolo"
+              },
+              "poster": {
+                "jsonPath": "poster"
+              },
+              "kind": {
+                "jsonPath": "tipo",
+                "valueMap": {
+                  "tv": "series",
+                  "movie": "movie"
+                }
+              }
+            }
+          }
+        ]
+      },
+      "genres": {
+        "request": {
+          "url": "${baseUrl}"
+        },
+        "itemSelector": ".p-genres a[href^=/genre/], header a[href^=/genre/]",
+        "id": {
+          "attr": "href",
+          "rule": "genre"
+        },
+        "name": {
+          "attr": "text"
+        },
+        "filter": {
+          "requireIdPrefix": "genre/"
+        },
+        "nameFallbackFromIdSlug": true
+      },
+      "genre": {
+        "request": {
+          "url": "${baseUrl}${genreId}"
+        },
+        "itemSelector": "a.cv[href], a.cw[href]",
+        "pagination": {
+          "param": "page",
+          "nextSelector": "a[href*='page=']"
+        }
+      },
+      "details": {
+        "request": {
+          "url": "${baseUrl}${media.id}"
+        },
+        "embeddedJson": true,
+        "title": [
+          {
+            "css": "h1.dh1, h1"
+          }
+        ],
+        "overview": [
+          {
+            "css": ".dsyn, .trama-dx"
+          }
+        ],
+        "genres": {
+          "selectors": [
+            ".dmeta a[href^=/genre/]",
+            ".dmeta a[href*=/genre/]"
+          ]
+        },
+        "year": [
+          {
+            "css": ".dmeta",
+            "regex": "(?:19|20)\\d{2}"
+          }
+        ],
+        "rating": {
+          "css": ".dmeta-s",
+          "regex": "([0-9]+[.,][0-9]+)",
+          "group": 1,
+          "transforms": [
+            "replaceCommaDot"
+          ]
+        },
+        "poster": {
+          "targetWidth": 342,
+          "sources": [
+            {
+              "context": "doc",
+              "selector": ".scheda .poster img"
+            }
+          ]
+        },
+        "posterFallbackValue": {
+          "css": "meta[property=og:image]",
+          "attr": "content"
+        },
+        "banner": {
+          "targetWidth": 1280,
+          "sources": [
+            {
+              "context": "doc",
+              "selector": ".pcover img"
+            }
+          ]
+        },
+        "bannerFallbackValue": {
+          "css": "meta[property=og:image]",
+          "attr": "content"
+        },
+        "seasons": {
+          "json": {
+            "array": {
+              "jsonPath": "stagioni"
+            },
+            "number": {
+              "jsonPath": "season_number"
+            },
+            "label": {
+              "jsonPath": "name"
+            }
+          }
+        },
+        "isMovie": false
+      },
+      "episodes": {
+        "json": {
+          "steps": [
+            {
+              "request": {
+                "url": "${baseUrl}${season.media}",
+                "headers": {
+                  "Referer": "${baseUrl}"
+                }
+              },
+              "embeddedJson": true,
+              "extract": {
+                "mediaId": {
+                  "jsonPath": "mediaId"
+                }
+              }
+            },
+            {
+              "request": {
+                "url": "${baseUrl}api/folgen",
+                "query": {
+                  "m": "${mediaId}",
+                  "s": "${season.number}"
+                },
+                "headers": {
+                  "Referer": "${baseUrl}${season.media}"
+                }
+              }
+            }
+          ],
+          "arrayPath": "episodi",
+          "number": {
+            "jsonPath": "episode_number"
+          },
+          "title": {
+            "jsonPath": "name"
+          },
+          "idTemplate": "${season.media}#${season.number}#${number}",
+          "skipIf": {
+            "value": {
+              "jsonPath": "stream_available"
+            },
+            "in": [
+              "0",
+              "false",
+              ""
+            ]
+          }
+        }
+      },
+      "servers": {
+        "pageIdMode": "episodeOrMedia",
+        "refererMode": "media",
+        "json": {
+          "steps": [
+            {
+              "request": {
+                "url": "${baseUrl}${media.id}",
+                "headers": {
+                  "Referer": "${baseUrl}"
+                }
+              },
+              "embeddedJson": true,
+              "extract": {
+                "imdb": {
+                  "jsonPath": "imdb"
+                }
+              }
+            },
+            {
+              "when": "${episode.season}",
+              "request": {
+                "url": "https://devideosrc.co/custom/serial/${imdb}/${episode.season}/${episode.number}",
+                "headers": {
+                  "Referer": "${baseUrl}${media.id}"
+                }
+              },
+              "extract": {
+                "playerType": {
+                  "css": "main",
+                  "attr": "data-type"
+                },
+                "playerId": {
+                  "css": "main",
+                  "attr": "data-id"
+                },
+                "playerSeason": {
+                  "css": "main",
+                  "attr": "data-season"
+                },
+                "playerEpisode": {
+                  "css": "main",
+                  "attr": "data-episode"
+                },
+                "playerMode": {
+                  "css": "main",
+                  "attr": "data-mode"
+                },
+                "playerToken": {
+                  "css": "main",
+                  "attr": "data-resolve-token"
+                }
+              }
+            },
+            {
+              "unless": "${episode.season}",
+              "request": {
+                "url": "https://devideosrc.co/custom/movie/${imdb}",
+                "headers": {
+                  "Referer": "${baseUrl}${media.id}"
+                }
+              },
+              "extract": {
+                "playerType": {
+                  "css": "main",
+                  "attr": "data-type"
+                },
+                "playerId": {
+                  "css": "main",
+                  "attr": "data-id"
+                },
+                "playerSeason": {
+                  "css": "main",
+                  "attr": "data-season"
+                },
+                "playerEpisode": {
+                  "css": "main",
+                  "attr": "data-episode"
+                },
+                "playerMode": {
+                  "css": "main",
+                  "attr": "data-mode"
+                },
+                "playerToken": {
+                  "css": "main",
+                  "attr": "data-resolve-token"
+                }
+              }
+            },
+            {
+              "request": {
+                "method": "POST",
+                "url": "https://devideosrc.co/api/resolve",
+                "headers": {
+                  "Origin": "https://devideosrc.co",
+                  "Referer": "https://devideosrc.co/"
+                },
+                "jsonBody": {
+                  "type": "${playerType}",
+                  "id": "${playerId}",
+                  "season": "${playerSeason}",
+                  "episode": "${playerEpisode}",
+                  "mode": "${playerMode}",
+                  "token": "${playerToken}"
+                }
+              }
+            }
+          ],
+          "arrayPaths": [
+            "sources"
+          ],
+          "fields": {
+            "playUrl": {
+              "jsonPath": "url"
+            },
+            "provider": {
+              "jsonPath": "name",
+              "fallback": [
+                {
+                  "constant": "Hoster"
+                }
+              ]
+            },
+            "language": {
+              "constant": "Deutsch"
+            },
+            "defaultProvider": "Hoster",
+            "defaultLanguage": "Deutsch"
+          }
+        },
+        "dedupeStages": [
+          [
+            "playUrl"
+          ]
+        ]
+      },
+      "resolve": {
+        "type": "hoster",
+        "referer": "${baseUrl}${media.id}",
+        "hostHandlers": [
+          {
+            "contains": "dr0pstream.",
+            "handler": "packed"
+          },
+          {
+            "contains": "dropload.",
+            "handler": "packed"
+          },
+          {
+            "contains": "superplayer.",
+            "handler": "packed"
+          },
+          {
+            "contains": "supervideo.",
+            "handler": "packed"
+          },
+          {
+            "contains": "doodstream.",
+            "handler": "dood"
+          },
+          {
+            "contains": "mxdrop.",
+            "handler": "packed"
+          },
+          {
+            "contains": "mixdrop.",
+            "handler": "packed"
+          },
+          {
+            "contains": "goofy-banana.",
+            "handler": "voe"
+          },
+          {
+            "contains": "allisonargueworker.",
+            "handler": "voe"
+          }
+        ],
+        "webFallbackHosts": []
+      }
+    },
+    {
+      "id": "moflix",
+      "name": "Moflix",
+      "version": "1.0.0",
+      "kind": "series",
+      "baseUrl": "https://moflix-stream.xyz/",
+      "language": "de",
+      "color": "#F97316",
+      "icon": "assets/moflix.webp",
+      "darkText": true,
+      "capabilities": {
+        "episodeArt": false,
+        "shikimoriFallback": false,
+        "animeSkip": false
+      },
+      "idRules": {
+        "media": {
+          "type": "lastSegment"
+        },
+        "genre": {
+          "type": "lastSegment"
+        }
+      },
+      "imagePolicy": {
+        "rewrites": [
+          {
+            "contains": "image.tmdb.org/t/p/original/",
+            "replace": "image.tmdb.org/t/p/w500/"
+          }
+        ]
+      },
+      "mediaMap": {
+        "anchorSelector": "a[href]",
+        "idRule": "media",
+        "title": [
+          {
+            "css": "title"
+          }
+        ]
+      },
+      "home": {
+        "request": {
+          "url": "${baseUrl}",
+          "headers": {
+            "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8"
+          }
+        },
+        "jsonStartRegex": "window\\.bootstrapData\\s*=\\s*(\\{)",
+        "jsonRows": [
+          {
+            "arrayPath": "loaders.channelPage.channel.content.data",
+            "title": {
+              "jsonPath": "name"
+            },
+            "itemsPath": "content.data",
+            "take": 30,
+            "map": {
+              "id": {
+                "jsonPath": "id"
+              },
+              "title": [
+                {
+                  "jsonPath": "name"
+                }
+              ],
+              "poster": {
+                "jsonPath": "poster"
+              },
+              "banner": {
+                "jsonPath": "backdrop"
+              },
+              "kind": {
+                "jsonPath": "is_series",
+                "valueMap": {
+                  "true": "series",
+                  "false": "movie"
+                }
+              }
+            }
+          }
+        ]
+      },
+      "search": {
+        "minLength": 2,
+        "sources": [
+          {
+            "type": "json",
+            "request": {
+              "url": "${baseUrl}search/${queryEncoded}",
+              "headers": {
+                "Referer": "${baseUrl}",
+                "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8"
+              }
+            },
+            "jsonStartRegex": "window\\.bootstrapData\\s*=\\s*(\\{)",
+            "arrayPath": "loaders.searchPage.results",
+            "jsonMap": {
+              "id": {
+                "jsonPath": "id"
+              },
+              "title": [
+                {
+                  "jsonPath": "name"
+                }
+              ],
+              "poster": {
+                "jsonPath": "poster"
+              },
+              "banner": {
+                "jsonPath": "backdrop"
+              },
+              "kind": {
+                "jsonPath": "is_series",
+                "valueMap": {
+                  "true": "series",
+                  "false": "movie"
+                }
+              }
+            }
+          }
+        ]
+      },
+      "genres": {
+        "request": {
+          "url": "${baseUrl}"
+        },
+        "jsonStartRegex": "window\\.bootstrapData\\s*=\\s*(\\{)",
+        "json": {
+          "arrayPath": "loaders.channelPage.channel.content.data.*.content.data.*.genres.*",
+          "id": {
+            "jsonPath": "name"
+          },
+          "name": {
+            "jsonPath": "display_name"
+          },
+          "filter": {
+            "idNotBlank": true
+          }
+        }
+      },
+      "genre": {
+        "request": {
+          "url": "${baseUrl}genre/${genreId}"
+        },
+        "pagination": {
+          "param": "page"
+        },
+        "json": {
+          "jsonStartRegex": "window\\.bootstrapData\\s*=\\s*(\\{)",
+          "arrayPath": "loaders.channelPage.channel.content.data",
+          "hasMorePath": "loaders.channelPage.channel.content.next_page",
+          "map": {
+            "id": {
+              "jsonPath": "id"
+            },
+            "title": [
+              {
+                "jsonPath": "name"
+              }
+            ],
+            "poster": {
+              "jsonPath": "poster"
+            },
+            "banner": {
+              "jsonPath": "backdrop"
+            },
+            "kind": {
+              "jsonPath": "is_series",
+              "valueMap": {
+                "true": "series",
+                "false": "movie"
+              }
+            }
+          }
+        }
+      },
+      "details": {
+        "request": {
+          "url": "${baseUrl}api/v1/titles/${media.id}",
+          "headers": {
+            "Referer": "${baseUrl}",
+            "Accept": "application/json, text/plain, */*"
+          }
+        },
+        "title": [
+          {
+            "jsonPath": "title.name"
+          }
+        ],
+        "overview": [
+          {
+            "jsonPath": "title.description"
+          }
+        ],
+        "genres": {
+          "json": {
+            "jsonPath": "title.genres.*.display_name"
+          }
+        },
+        "cast": [
+          {
+            "json": {
+              "jsonPath": "credits.actors.*.name"
+            },
+            "take": 12
+          }
+        ],
+        "year": [
+          {
+            "jsonPath": "title.year"
+          }
+        ],
+        "rating": {
+          "jsonPath": "title.rating"
+        },
+        "seasons": {
+          "json": {
+            "array": {
+              "jsonPath": "seasons.data"
+            },
+            "number": {
+              "jsonPath": "number"
+            },
+            "idTemplate": "${media.id}#${number}"
+          }
+        },
+        "posterFallbackValue": {
+          "jsonPath": "title.poster"
+        },
+        "bannerFallbackValue": {
+          "jsonPath": "title.backdrop"
+        },
+        "kind": {
+          "jsonPath": "title.is_series",
+          "valueMap": {
+            "true": "series",
+            "false": "movie"
+          }
+        },
+        "isMovie": false
+      },
+      "episodes": {
+        "json": {
+          "steps": [
+            {
+              "request": {
+                "url": "${baseUrl}api/v1/titles/${season.media}/seasons/${season.number}/episodes",
+                "query": {
+                  "perPage": "999",
+                  "orderBy": "episode_number",
+                  "orderDir": "asc"
+                },
+                "headers": {
+                  "Referer": "${baseUrl}",
+                  "Accept": "application/json, text/plain, */*"
+                }
+              }
+            }
+          ],
+          "arrayPath": "pagination.data",
+          "number": {
+            "jsonPath": "episode_number"
+          },
+          "title": {
+            "jsonPath": "name"
+          },
+          "idTemplate": "${season.media}#${season.number}#${number}"
+        }
+      },
+      "servers": {
+        "pageIdMode": "episodeOrMedia",
+        "refererMode": "media",
+        "json": {
+          "steps": [
+            {
+              "when": "${episode.season}",
+              "request": {
+                "url": "${baseUrl}api/v1/titles/${media.id}/seasons/${episode.season}/episodes/${episode.number}",
+                "query": {
+                  "loader": "episodePage"
+                },
+                "headers": {
+                  "Referer": "${baseUrl}",
+                  "Accept": "application/json, text/plain, */*"
+                }
+              }
+            },
+            {
+              "unless": "${episode.season}",
+              "request": {
+                "url": "${baseUrl}api/v1/titles/${media.id}",
+                "query": {
+                  "loader": "titlePage"
+                },
+                "headers": {
+                  "Referer": "${baseUrl}",
+                  "Accept": "application/json, text/plain, */*"
+                }
+              }
+            }
+          ],
+          "arrayPaths": [
+            "episode.videos",
+            "title.videos"
+          ],
+          "fields": {
+            "playUrl": {
+              "jsonPath": "src"
+            },
+            "provider": {
+              "jsonPath": "hoster",
+              "fallback": [
+                {
+                  "jsonPath": "name"
+                },
+                {
+                  "constant": "Hoster"
+                }
+              ]
+            },
+            "language": {
+              "jsonPath": "language",
+              "valueMap": {
+                "de": "Deutsch",
+                "en": "Englisch"
+              }
+            },
+            "quality": {
+              "jsonPath": "quality"
+            },
+            "defaultProvider": "Hoster",
+            "defaultLanguage": "Deutsch",
+            "skipIf": [
+              {
+                "value": {
+                  "jsonPath": "premium_locked"
+                },
+                "in": [
+                  "true"
+                ]
+              },
+              {
+                "value": {
+                  "jsonPath": "src"
+                },
+                "contains": [
+                  "/premium-player/"
+                ]
+              }
+            ]
+          }
+        },
+        "dedupeStages": [
+          [
+            "playUrl"
+          ]
+        ]
+      },
+      "resolve": {
+        "type": "hoster",
+        "referer": "${baseUrl}",
+        "hostHandlers": [
+          {
+            "contains": "gupload.",
+            "handler": "gupload"
+          },
+          {
+            "contains": "uqload.",
+            "handler": "packed"
+          },
+          {
+            "contains": "firefreestream.",
+            "handler": "firestream"
+          },
+          {
+            "contains": "firestream.",
+            "handler": "firestream"
+          },
+          {
+            "contains": "streamtape.",
+            "handler": "streamtape"
+          },
+          {
+            "contains": "flyf.",
+            "handler": "flyfile"
+          },
+          {
+            "contains": "flyfile.",
+            "handler": "flyfile"
+          },
+          {
+            "contains": "vidara.",
+            "handler": "vidara"
+          },
+          {
+            "contains": "ano.cx",
+            "handler": "vidara"
+          },
+          {
+            "contains": "bufsao.com",
+            "handler": "vidara"
+          },
+          {
+            "contains": "moflix-stream.link",
+            "handler": "filemoon"
+          },
+          {
+            "contains": "moflix-stream.click",
+            "handler": "generic"
+          },
+          {
+            "contains": "embedorigin.",
+            "handler": "generic"
+          },
+          {
+            "contains": "content.st",
+            "handler": "generic"
+          },
+          {
+            "contains": "vids.st",
+            "handler": "generic"
+          },
+          {
+            "contains": "peeplayer.",
+            "handler": "generic"
+          }
+        ],
+        "webFallbackHosts": [
+          "embedorigin.",
+          "content.st",
+          "peeplayer.",
+          "moflix-stream.click"
+        ]
       }
     }
   ]
