@@ -430,6 +430,9 @@
         "numberFromPathRegex": "episode-(\\d+)",
         "title": [
           {
+            "css": ".episode-title-cell .badge-upcoming"
+          },
+          {
             "css": ".episode-title-ger"
           },
           {
@@ -447,6 +450,31 @@
           "all": true,
           "distinct": true
         },
+        "labels": {
+          "css": ".episode-title-cell .badge-release",
+          "all": true
+        },
+        "upcomingSelector": "tr.upcoming",
+        "languages": [
+          {
+            "selector": ".episode-language-cell .lang-chip--dub use[href=\"#icon-flag-german\"]",
+            "flag": "de",
+            "label": "Deutsch",
+            "kind": "audio"
+          },
+          {
+            "selector": ".episode-language-cell .lang-chip--sub use[href=\"#icon-flag-german\"]",
+            "flag": "de",
+            "label": "Deutsch",
+            "kind": "subtitles"
+          },
+          {
+            "selector": ".episode-language-cell .lang-chip--sub use[href=\"#icon-flag-english\"]",
+            "flag": "us",
+            "label": "Englisch",
+            "kind": "subtitles"
+          }
+        ],
         "titleFallbackPrefix": "Episode"
       },
       "servers": {
@@ -959,6 +987,9 @@
         "numberFromPathRegex": "episode-(\\d+)",
         "title": [
           {
+            "css": ".episode-title-cell .badge-upcoming"
+          },
+          {
             "css": ".episode-title-ger"
           },
           {
@@ -976,6 +1007,23 @@
           "all": true,
           "distinct": true
         },
+        "labels": {
+          "css": ".episode-title-cell .badge-release",
+          "all": true
+        },
+        "upcomingSelector": "tr.upcoming",
+        "languages": [
+          {
+            "selector": ".episode-language-cell svg.svg-flag-german",
+            "flag": "de",
+            "label": "Deutsch"
+          },
+          {
+            "selector": ".episode-language-cell svg.svg-flag-english",
+            "flag": "us",
+            "label": "Englisch"
+          }
+        ],
         "titleFallbackPrefix": "Episode"
       },
       "servers": {
