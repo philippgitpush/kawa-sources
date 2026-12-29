@@ -8,7 +8,7 @@
     {
       "id": "aniworld",
       "name": "AniWorld",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "kind": "anime",
       "baseUrl": "https://aniworld.to/",
       "language": "de",
@@ -186,80 +186,41 @@
         },
         "rows": [
           {
-            "containerSelector": "section.v2-section",
+            "request": {
+              "url": "${origin}/beliebte-animes"
+            },
+            "containerSelector": "div.mb-5:has(> div > .popular-live-badge)",
             "title": {
-              "selectors": "h2.v2-head__title, .v2-head__title, h2"
+              "fallback": "Meistgesehen gerade"
             },
             "itemQueries": [
               {
-                "within": ".tab-pane.active",
-                "selector": "a.v2-poster"
-              },
-              {
-                "selector": "a.v2-poster"
-              },
-              {
-                "within": ".tab-pane.active",
-                "selector": "a.show-card, div.card.cover-card"
+                "selector": "a.show-card[href^=\"/anime/\"]"
               }
             ]
           },
           {
-            "containerSelector": ".v2-listcard",
+            "containerSelector": "section.v2-section[aria-labelledby=v2-new-title]",
             "title": {
-              "selectors": ".v2-listcard__title"
+              "selectors": "#v2-new-title"
             },
             "itemQueries": [
               {
-                "selector": "a.v2-row"
+                "selector": "a.v2-poster[href^=/anime/]"
               }
             ]
           },
           {
-            "containerSelector": "section.trending-widget",
+            "request": {
+              "url": "${origin}/beliebte-animes"
+            },
+            "containerSelector": "section.popular-genre-block:has(a[href=\"/genre/abenteuer\"]), section.popular-genre-block:has(a[href=\"/genre/action\"]), section.popular-genre-block:has(a[href=\"/genre/actiondrama\"]), section.popular-genre-block:has(a[href=\"/genre/actionkomodie\"]), section.popular-genre-block:has(a[href=\"/genre/alltagsleben\"]), section.popular-genre-block:has(a[href=\"/genre/alltagsdrama\"]), section.popular-genre-block:has(a[href=\"/genre/drama\"]), section.popular-genre-block:has(a[href=\"/genre/fantasy\"]), section.popular-genre-block:has(a[href=\"/genre/fighting-shounen\"]), section.popular-genre-block:has(a[href=\"/genre/ganbatte\"]), section.popular-genre-block:has(a[href=\"/genre/geistergeschichten\"]), section.popular-genre-block:has(a[href=\"/genre/horror\"]), section.popular-genre-block:has(a[href=\"/genre/komodie\"]), section.popular-genre-block:has(a[href=\"/genre/krimi\"]), section.popular-genre-block:has(a[href=\"/genre/liebesdrama\"]), section.popular-genre-block:has(a[href=\"/genre/mystery\"]), section.popular-genre-block:has(a[href=\"/genre/nonsense-komodie\"]), section.popular-genre-block:has(a[href=\"/genre/romantische-komodie\"]), section.popular-genre-block:has(a[href=\"/genre/romanze\"]), section.popular-genre-block:has(a[href=\"/genre/scifi\"]), section.popular-genre-block:has(a[href=\"/genre/thriller\"])",
             "title": {
-              "fallback": "Angesagt"
+              "selectors": "h3"
             },
             "itemQueries": [
               {
-                "selector": "article.trend-card, .trend-card, .swiper-slide"
-              }
-            ]
-          },
-          {
-            "containerSelector": "section.new-shows-slider",
-            "title": {
-              "selectors": "h2, h3, h4, h5",
-              "fallback": "Neu"
-            },
-            "itemQueries": [
-              {
-                "selector": "article.continue-card, .swiper-slide"
-              }
-            ]
-          },
-          {
-            "containerSelector": "#discover-blocks .col",
-            "title": {
-              "selectors": "h4, h3, h5"
-            },
-            "itemQueries": [
-              {
-                "selector": "li"
-              }
-            ]
-          },
-          {
-            "containerSelector": "div.carousel",
-            "title": {
-              "selectors": "h2, h3, h4, .section-title",
-              "previousSibling": {
-                "select": "h2, h3, h4"
-              }
-            },
-            "itemQueries": [
-              {
-                "selector": ".coverListItem, .swiper-slide"
+                "selector": "a.show-card[href^=\"/anime/\"]"
               }
             ]
           }
@@ -577,7 +538,7 @@
     {
       "id": "serienstream",
       "name": "SerienStream",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "kind": "series",
       "baseUrl": "https://serienstream.to/",
       "language": "de",
@@ -755,80 +716,41 @@
         },
         "rows": [
           {
-            "containerSelector": "section.v2-section",
+            "request": {
+              "url": "${origin}/beliebte-serien"
+            },
+            "containerSelector": "div.mb-5:has(> div > .popular-live-badge)",
             "title": {
-              "selectors": "h2.v2-head__title, .v2-head__title, h2"
+              "fallback": "Meistgesehen gerade"
             },
             "itemQueries": [
               {
-                "within": ".tab-pane.active",
-                "selector": "a.v2-poster"
-              },
-              {
-                "selector": "a.v2-poster"
-              },
-              {
-                "within": ".tab-pane.active",
-                "selector": "a.show-card, div.card.cover-card"
-              }
-            ]
-          },
-          {
-            "containerSelector": ".v2-listcard",
-            "title": {
-              "selectors": ".v2-listcard__title"
-            },
-            "itemQueries": [
-              {
-                "selector": "a.v2-row"
-              }
-            ]
-          },
-          {
-            "containerSelector": "section.trending-widget",
-            "title": {
-              "fallback": "Angesagt"
-            },
-            "itemQueries": [
-              {
-                "selector": "article.trend-card, .trend-card, .swiper-slide"
+                "selector": "a.show-card[href^=\"/serie/\"]"
               }
             ]
           },
           {
             "containerSelector": "section.new-shows-slider",
             "title": {
-              "selectors": "h2, h3, h4, h5",
-              "fallback": "Neu"
+              "selectors": "h4"
             },
             "itemQueries": [
               {
-                "selector": "article.continue-card, .swiper-slide"
+                "selector": "article.continue-card:has(a[href^=/serie/])"
               }
             ]
           },
           {
-            "containerSelector": "#discover-blocks .col",
+            "request": {
+              "url": "${origin}/beliebte-serien"
+            },
+            "containerSelector": "div.mb-5:has(> div > div > h3):has(> div > div > a[href=\"/genre/abenteuer\"]), div.mb-5:has(> div > div > h3):has(> div > div > a[href=\"/genre/action\"]), div.mb-5:has(> div > div > h3):has(> div > div > a[href=\"/genre/animation\"]), div.mb-5:has(> div > div > h3):has(> div > div > a[href=\"/genre/anime\"]), div.mb-5:has(> div > div > h3):has(> div > div > a[href=\"/genre/comedy\"]), div.mb-5:has(> div > div > h3):has(> div > div > a[href=\"/genre/dokumentation\"]), div.mb-5:has(> div > div > h3):has(> div > div > a[href=\"/genre/dokusoap\"]), div.mb-5:has(> div > div > h3):has(> div > div > a[href=\"/genre/drama\"]), div.mb-5:has(> div > div > h3):has(> div > div > a[href=\"/genre/dramedy\"]), div.mb-5:has(> div > div > h3):has(> div > div > a[href=\"/genre/familie\"]), div.mb-5:has(> div > div > h3):has(> div > div > a[href=\"/genre/fantasy\"]), div.mb-5:has(> div > div > h3):has(> div > div > a[href=\"/genre/history\"]), div.mb-5:has(> div > div > h3):has(> div > div > a[href=\"/genre/horror\"]), div.mb-5:has(> div > div > h3):has(> div > div > a[href=\"/genre/jugend\"]), div.mb-5:has(> div > div > h3):has(> div > div > a[href=\"/genre/kinderserie\"]), div.mb-5:has(> div > div > h3):has(> div > div > a[href=\"/genre/krankenhaus\"]), div.mb-5:has(> div > div > h3):has(> div > div > a[href=\"/genre/krimi\"]), div.mb-5:has(> div > div > h3):has(> div > div > a[href=\"/genre/mystery\"]), div.mb-5:has(> div > div > h3):has(> div > div > a[href=\"/genre/romantik\"]), div.mb-5:has(> div > div > h3):has(> div > div > a[href=\"/genre/science-fiction\"]), div.mb-5:has(> div > div > h3):has(> div > div > a[href=\"/genre/sitcom\"]), div.mb-5:has(> div > div > h3):has(> div > div > a[href=\"/genre/telenovela\"]), div.mb-5:has(> div > div > h3):has(> div > div > a[href=\"/genre/thriller\"]), div.mb-5:has(> div > div > h3):has(> div > div > a[href=\"/genre/western\"]), div.mb-5:has(> div > div > h3):has(> div > div > a[href=\"/genre/zeichentrick\"]), div.mb-5:has(> div > div > h3):has(> div > div > a[href=\"/genre/k-drama\"]), div.mb-5:has(> div > div > h3):has(> div > div > a[href=\"/genre/reality-tv\"])",
             "title": {
-              "selectors": "h4, h3, h5"
+              "selectors": "h3"
             },
             "itemQueries": [
               {
-                "selector": "li"
-              }
-            ]
-          },
-          {
-            "containerSelector": "div.carousel",
-            "title": {
-              "selectors": "h2, h3, h4, .section-title",
-              "previousSibling": {
-                "select": "h2, h3, h4"
-              }
-            },
-            "itemQueries": [
-              {
-                "selector": ".coverListItem, .swiper-slide"
+                "selector": "a.show-card[href^=\"/serie/\"]"
               }
             ]
           }
@@ -1145,7 +1067,7 @@
     {
       "id": "filmo",
       "name": "Filmo",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "kind": "movie",
       "baseUrl": "https://filmo.to/",
       "language": "de",
@@ -1304,7 +1226,7 @@
         },
         "rows": [
           {
-            "containerSelector": ".video-row",
+            "containerSelector": ".popular-page .video-row",
             "title": {
               "selectors": ".default-flex-wrapper h3, .default-flex-wrapper h2, h3, h2",
               "ownText": true,
@@ -1332,6 +1254,9 @@
               "cacheTtlMs": 1800000,
               "emptyTtlMs": 120000,
               "concurrency": 3
+            },
+            "request": {
+              "url": "${origin}/popular"
             }
           }
         ],
