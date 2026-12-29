@@ -366,6 +366,8 @@
           }
         ],
         "seasons": {
+          "extrasLabelRegex": "(?i)\\b(?:movies?|films?|filme|kinofilme?|specials?|spezial(?:s|folgen)?|sonderfolgen?|extras?|ovas?|onas?|oads?)\\b",
+          "extrasPathRegex": "(?i)/(?:movies?|films?|filme|kinofilme?|specials?|spezial(?:s|folgen)?|sonderfolgen?|extras?|ovas?|onas?|oads?)$",
           "selector": "a[href*=/staffel-], a[href*=/filme]",
           "pathRegex": "(?i)(/staffel-\\d+|/filme)$",
           "numberRegex": "(?i)/staffel-(\\d+)$",
@@ -923,6 +925,8 @@
           }
         ],
         "seasons": {
+          "extrasLabelRegex": "(?i)\\b(?:movies?|films?|filme|kinofilme?|specials?|spezial(?:s|folgen)?|sonderfolgen?|extras?|ovas?|onas?|oads?)\\b",
+          "extrasPathRegex": "(?i)/(?:movies?|films?|filme|kinofilme?|specials?|spezial(?:s|folgen)?|sonderfolgen?|extras?|ovas?|onas?|oads?)$",
           "selector": "a[href*=/staffel-], a[href*=/filme]",
           "pathRegex": "(?i)(/staffel-\\d+|/filme)$",
           "numberRegex": "(?i)/staffel-(\\d+)$",
@@ -2270,6 +2274,7 @@
           "attr": "content"
         },
         "seasons": {
+          "extrasLabelRegex": "(?i)\\b(?:movies?|films?|filme|kinofilme?|specials?|spezial(?:s|folgen)?|sonderfolgen?|extras?|ovas?|onas?|oads?)\\b",
           "json": {
             "array": {
               "jsonPath": "stagioni"
@@ -2730,6 +2735,7 @@
           "jsonPath": "title.rating"
         },
         "seasons": {
+          "extrasLabelRegex": "(?i)\\b(?:movies?|films?|filme|kinofilme?|specials?|spezial(?:s|folgen)?|sonderfolgen?|extras?|ovas?|onas?|oads?)\\b",
           "json": {
             "array": {
               "jsonPath": "seasons.data"
